@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bqiyh5fn2su4n"]
 
 [ext_resource type="PackedScene" uid="uid://dfkukgeyit3qb" path="res://Scenes/Player.tscn" id="1_5cjrv"]
+[ext_resource type="Script" uid="uid://c8j0xxgrum4an" path="res://Scripts/PlanetController.gd" id="1_5nsto"]
+[ext_resource type="PackedScene" uid="uid://b6ewfeq72mwwb" path="res://Scenes/Nexus.tscn" id="2_j0p05"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_u2gsy"]
 
@@ -18,13 +20,19 @@ sky = SubResource("Sky_5nsto")
 
 [node name="World" type="Node3D" unique_id=1221693378]
 
-[node name="Floor" type="StaticBody3D" parent="." unique_id=1556951134]
-transform = Transform3D(8.905, 0, 0, 0, 8.905, 0, 0, 0, 8.905, 0, 0, 0)
+[node name="Planet" type="Node3D" parent="." unique_id=1131604487]
+script = ExtResource("1_5nsto")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1978019821]
+[node name="Nexus" parent="Planet" unique_id=838372656 instance=ExtResource("2_j0p05")]
+transform = Transform3D(3.91, 0, 0, 0, 3.91, 0, 0, 0, 3.91, 0, 1.595, -4)
+
+[node name="Floor" type="StaticBody3D" parent="Planet" unique_id=1556951134]
+transform = Transform3D(30.615, 0, 0, 0, 30.615, 0, 0, 0, 30.615, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Planet/Floor" unique_id=1978019821]
 mesh = SubResource("PlaneMesh_u2gsy")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1370858749]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Planet/Floor" unique_id=1370858749]
 shape = SubResource("ConcavePolygonShape3D_o3h3i")
 
 [node name="Player" parent="." unique_id=1953835272 instance=ExtResource("1_5cjrv")]
@@ -35,3 +43,5 @@ environment = SubResource("Environment_j0p05")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1392374206]
 shadow_enabled = true
+
+[connection signal="nexus_entered" from="Planet/Nexus" to="Planet" method="_on_nexus_nexus_entered"]

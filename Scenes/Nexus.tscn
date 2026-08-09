@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b6ewfeq72mwwb"]
+
+[ext_resource type="Script" uid="uid://c4rjl6ymot8sb" path="res://Scripts/NexusController.gd" id="1_88gcs"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_07kyp"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_5nsto"]
+height = 0.001
+
+[node name="Nexus" type="Node3D" unique_id=838372656]
+script = ExtResource("1_88gcs")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=753721823]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("TorusMesh_07kyp")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=664002115]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1888137612]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CylinderShape3D_5nsto")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
